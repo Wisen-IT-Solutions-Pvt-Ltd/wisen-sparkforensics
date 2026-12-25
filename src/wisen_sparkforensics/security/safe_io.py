@@ -87,7 +87,8 @@ def safe_load_yaml_text(text: str, *, max_aliases: int = 100) -> Any:
         if aliases > max_aliases:
             raise UnsafeInputError(f"YAML document uses {aliases} aliases (limit {max_aliases})")
     try:
-        return yaml.load(text, Loader=_SafeLoader)  # noqa: S506 - _SafeLoader derives from SafeLoader
+        # _SafeLoader subclasses yaml.SafeLoader (adds duplicate-key checks): no arbitrary objects
+        return yaml.load(text, Loader=_SafeLoader)  # noqa: S506  # nosec B506
     except yaml.YAMLError as exc:
         raise ConfigurationError(f"invalid YAML: {exc}") from exc
 

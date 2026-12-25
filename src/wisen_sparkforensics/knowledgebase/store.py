@@ -245,11 +245,9 @@ class IncidentKnowledgeBase:
             if val is not None:
                 where.append(f"{col}=?")
                 args.append(val)
-        sql = (
-            "SELECT * FROM incidents"
-            + (" WHERE " + " AND ".join(where) if where else "")
-            + " ORDER BY created_at DESC LIMIT ?"
-        )
+        # column names come from the fixed tuple above; every value is bound
+        cond = " WHERE " + " AND ".join(where) if where else ""
+        sql = "SELECT * FROM incidents" + cond + " ORDER BY created_at DESC LIMIT ?"  # nosec B608
         return [self._record(r) for r in self.conn.execute(sql, [*args, int(limit)])]
 
     def search(self, query: str, *, limit: int = 20) -> list[KBRecord]:
@@ -268,9 +266,9 @@ class IncidentKnowledgeBase:
         args: list[str] = []
         for t in terms:
             args += [f"%{t}%"] * 4
-        rows = self.conn.execute(
-            f"SELECT * FROM incidents WHERE {clauses} ORDER BY created_at DESC LIMIT ?", [*args, int(limit)]
-        ).fetchall()
+        # the clauses are fixed LIKE templates; every search term is bound
+        sql = f"SELECT * FROM incidents WHERE {clauses} ORDER BY created_at DESC LIMIT ?"  # nosec B608
+        rows = self.conn.execute(sql, [*args, int(limit)]).fetchall()
         return [self._record(r, 1.0) for r in rows]
 
     def find_similar(
@@ -289,12 +287,9 @@ class IncidentKnowledgeBase:
                     out[r["id"]] = self._record(r, 1.0)
         if tokens:
             qs = ",".join("?" for _ in tokens)
-            cands = {
-                row[0]
-                for row in self.conn.execute(
-                    f"SELECT DISTINCT incident_id FROM signature_tokens WHERE token IN ({qs})", tokens
-                )
-            }
+            # only "?" placeholders are interpolated; every token is bound
+            sql = f"SELECT DISTINCT incident_id FROM signature_tokens WHERE token IN ({qs})"  # nosec B608
+            cands = {row[0] for row in self.conn.execute(sql, tokens)}
             for cid in cands - set(out) - {exclude}:
                 ctoks = [
                     row[0]
@@ -352,15 +347,17 @@ class IncidentKnowledgeBase:
         cond = "created_at < ?" + (
             " AND resolution_status IN ('resolved','wont-fix','duplicate')" if keep_unresolved else ""
         )
-        ids = [r[0] for r in self.conn.execute(f"SELECT id FROM incidents WHERE {cond}", (cutoff,))]
+        # the condition is one of two fixed strings; the cutoff is bound
+        sql = f"SELECT id FROM incidents WHERE {cond}"  # nosec B608
+        ids = [r[0] for r in self.conn.execute(sql, (cutoff,))]
         for i in ids:
             self.delete(i, commit=False)
         self.conn.commit()
         return len(ids)
 
     def delete(self, incident_id: str, *, commit: bool = True) -> None:
-        for table in ("signature_tokens", "annotations", "remediations"):
-            self.conn.execute(f"DELETE FROM {table} WHERE incident_id=?", (incident_id,))
+        for table in ("signature_tokens", "annotations", "remediations"):  # fixed table names
+            self.conn.execute(f"DELETE FROM {table} WHERE incident_id=?", (incident_id,))  # nosec B608
         if self.fts:
             self.conn.execute("DELETE FROM incidents_fts WHERE id=?", (incident_id,))
         self.conn.execute("DELETE FROM incidents WHERE id=?", (incident_id,))

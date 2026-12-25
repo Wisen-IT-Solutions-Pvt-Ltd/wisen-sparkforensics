@@ -68,7 +68,9 @@ class TaskIndex:
         if not self._pending:
             return
         placeholders = ",".join("?" * len(COLUMNS))
-        self.conn.executemany(f"INSERT INTO tasks VALUES ({placeholders})", self._pending)
+        # only "?" placeholders are interpolated; every value is bound
+        sql = f"INSERT INTO tasks VALUES ({placeholders})"  # nosec B608
+        self.conn.executemany(sql, self._pending)
         self.conn.commit()
         self.rows += len(self._pending)
         self._pending.clear()
@@ -95,7 +97,9 @@ class TaskIndex:
             if val is not None:
                 where.append(f"{col} = ?")
                 args.append(val)
-        sql = "SELECT * FROM tasks" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY launch_ms LIMIT ?"
+        # column names come from the fixed tuple above; every value is bound
+        cond = " WHERE " + " AND ".join(where) if where else ""
+        sql = "SELECT * FROM tasks" + cond + " ORDER BY launch_ms LIMIT ?"  # nosec B608
         args.append(int(limit))
         cur = self.conn.execute(sql, args)
         names = [d[0] for d in cur.description]
