@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Execution timeline</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<style>body{font:13px system-ui,sans-serif;margin:20px;color:#1d2330} svg text{fill:#5d6575;font-size:11px} .muted{color:#5d6575}</style></head>
+<body>
+<h1>Execution timeline ({{ count }} events)</h1>
+{% if svg['items'] %}
+<svg width="{{ svg.width }}" height="{{ svg.height }}" role="img" aria-label="Execution timeline">
+  {% for t in svg.ticks %}<line x1="{{ t.x }}" y1="18" x2="{{ t.x }}" y2="{{ svg.height }}" stroke="#8884" /><text x="{{ t.x }}" y="12">{{ t.label }}</text>{% endfor %}
+  {% for l in svg.lanes %}<text x="4" y="{{ l.y + 12 }}">{{ l.name[:24] }}</text>{% endfor %}
+  {% for i in svg['items'] %}<rect x="{{ i.x }}" y="{{ i.y + 3 }}" width="{{ i.w }}" height="12" fill="{{ i.color }}" opacity="0.85"{% if i.dashed %} stroke="#000" stroke-dasharray="2,2"{% endif %}><title>{{ i.title }}</title></rect>{% endfor %}
+</svg>
+{% else %}<p>No timestamped events.</p>{% endif %}
+{% for n in notes %}<p class="muted">{{ n }}</p>{% endfor %}
+</body></html>

@@ -1,0 +1,194 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wisen-sparkforensics"
+description = "Evidence-based forensic investigation and root cause analysis for Apache PySpark failures: event logs, executors, memory, shuffle, streaming, history and incidents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Kannan Wisen (Kannan Subash)" },
+    { name = "Gym Prathap" },
+]
+maintainers = [{ name = "Wisen IT Solutions, Chennai, India", email = "info@wisenitsolutions.com" }]
+keywords = [
+    "pyspark", "apache-spark", "forensics", "root-cause-analysis", "incident-response", "debugging",
+    "event-log", "observability", "sre", "reliability", "postmortem", "data-engineering", "big-data",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Distributed Computing",
+    "Topic :: System :: Logging",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+# The core install investigates event logs, logs, stack traces and bundles without PySpark or Java.
+# PySpark is an extra because Spark distributions (Databricks, EMR, Dataproc, spark-submit) ship
+# their own copy, which a pip-installed one must not shadow.
+dependencies = [
+    "pydantic>=2.6,<3",
+    "numpy>=1.24",
+    "rich>=13",
+    "typer>=0.12",
+    "jinja2>=3.1",
+    "networkx>=3.1",
+    "pyyaml>=6",
+    "httpx>=0.27",
+    "ijson>=3.2",
+    "zstandard>=0.22; python_version < '3.14'",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+spark = ["pyspark>=3.4"]
+dashboard = ["fastapi>=0.110", "uvicorn>=0.29"]
+ml = ["scikit-learn>=1.3"]
+# anthropic: server-side refusal fallbacks (fallbacks="default") were verified with 2.25.
+ai = ["openai>=1.66", "anthropic>=2.25"]
+# lz4 and snappy event-log codecs (Spark 3.x default is lz4).
+eventlogs = ["cramjam>=2.8"]
+kubernetes = ["kubernetes>=29"]
+observability = ["prometheus-client>=0.20", "opentelemetry-api>=1.24", "opentelemetry-sdk>=1.24"]
+dataframes = ["pandas>=2.0", "pyarrow>=14"]
+# Everything except PySpark itself (see the note on dependencies above).
+all = ["wisen-sparkforensics[dashboard,ml,ai,eventlogs,kubernetes,observability,dataframes]"]
+test = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "hypothesis>=6.100",
+]
+docs = ["mkdocs-material>=9.5"]
+dev = [
+    "wisen-sparkforensics[dashboard,ml,eventlogs,observability,test,docs]",
+    "build>=1.2",
+    "mypy>=1.10",
+    "ruff>=0.6",
+    "twine>=5",
+    "bandit>=1.7",
+    "pip-audit>=2.7",
+    "types-PyYAML",
+]
+
+[project.urls]
+Homepage = "https://pythontrainingcourses.com"
+"PySpark Course" = "https://pythontrainingcourses.com/data-engineering/pyspark-training/"
+"Data Engineering Course" = "https://pythontrainingcourses.com/data-engineering-training/"
+Documentation = "https://wisen-it-solutions-pvt-ltd.github.io/wisen-sparkforensics/"
+Repository = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-sparkforensics"
+Issues = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-sparkforensics/issues"
+Changelog = "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-sparkforensics/blob/main/CHANGELOG.md"
+
+[project.scripts]
+sparkforensics = "wisen_sparkforensics.cli:main"
+
+[tool.hatch.version]
+path = "src/wisen_sparkforensics/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wisen_sparkforensics"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/wisen_sparkforensics",
+    "tests",
+    "examples",
+    "benchmarks",
+    "tools",
+    "docs",
+    "mkdocs.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "ROADMAP.md",
+    "IMPLEMENTATION_STATUS.md",
+]
+exclude = ["**/__pycache__", "**/*.pyc", "examples/output"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra -m 'not performance and not examples'"
+markers = [
+    "spark: needs PySpark and a Java runtime (local mode)",
+    "performance: measures the framework's own analysis overhead",
+    "network: binds a local TCP port",
+    "examples: runs the scripts in examples/ (python -m pytest -m examples)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:pyspark.*",
+    "ignore::DeprecationWarning:py4j.*",
+]
+
+[tool.coverage.run]
+source = ["wisen_sparkforensics"]
+branch = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@overload",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/wisen_sparkforensics"]
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = false
+
+[[tool.mypy.overrides]]
+module = [
+    "pyspark.*", "py4j.*", "sklearn.*", "openai.*", "anthropic.*", "cramjam.*", "zstandard.*",
+    "compression.*", "uvicorn.*", "pandas.*", "networkx.*", "ijson.*", "kubernetes.*", "boto3.*",
+    "prometheus_client.*", "opentelemetry.*", "weasyprint.*", "azure.*", "google.*",
+]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "BLE", "SIM", "RUF", "PERF", "C4"]
+ignore = ["B008", "S101", "S311", "RUF012", "RUF001", "RUF002", "RUF003", "SIM108", "RUF022", "PERF203", "PERF401",
+          "E501", "SIM102", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/wisen_sparkforensics/__init__.py" = ["F401"]
+"src/wisen_sparkforensics/knowledgebase/store.py" = ["S608"]  # column names come from a fixed allow-list
+"src/wisen_sparkforensics/eventlogs/index.py" = ["S608"]  # column names come from a fixed allow-list
+"src/wisen_sparkforensics/observability/notify.py" = ["S310"]  # scheme validated to https/http in __init__
+"tests/**" = ["S", "B", "BLE", "PERF", "RUF"]
+"examples/**" = ["S", "E501", "BLE"]
+"benchmarks/**" = ["S", "E501"]
+"tools/**" = ["S"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["wisen_sparkforensics", "builders", "_common"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "examples", "benchmarks"]

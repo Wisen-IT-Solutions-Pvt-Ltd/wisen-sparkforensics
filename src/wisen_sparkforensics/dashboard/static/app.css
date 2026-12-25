@@ -1,0 +1,23 @@
+:root { --fg:#1d2330; --muted:#5d6575; --line:#dde1e8; --bg:#fff; --panel:#f6f7f9; --accent:#2f5bd3; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e6e8ec; --muted:#9aa2b1; --line:#323846; --bg:#151922; --panel:#1d2230; --accent:#8fb0ff; } }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+header { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 18px; border-bottom:1px solid var(--line); }
+.brand { font-weight:700; }
+select, input { background:var(--panel); color:var(--fg); border:1px solid var(--line); border-radius:4px; padding:4px 6px; }
+nav button { background:none; border:none; color:var(--muted); padding:6px 8px; cursor:pointer; border-bottom:2px solid transparent; }
+nav button.active { color:var(--fg); border-bottom-color:var(--accent); }
+main { padding:16px 22px 40px; max-width:1300px; }
+h2 { font-size:16px; margin:18px 0 8px; } h3 { font-size:14px; margin:12px 0 4px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { text-align:left; border-bottom:1px solid var(--line); padding:4px 6px; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 14px; margin:8px 0; }
+.muted { color:var(--muted); } .pill { display:inline-block; padding:0 7px; border-radius:9px; border:1px solid var(--line); font-size:12px; }
+.sev-critical { background:#b3261e; color:#fff; } .sev-high { background:#d9480f; color:#fff; } .sev-medium { background:#e8a400; color:#1d2330; }
+.sev-low { background:#2f7bbf; color:#fff; } .sev-info { background:var(--panel); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+.stat { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+.stat .v { font-size:20px; font-weight:700; }
+svg text { fill:var(--muted); font-size:11px; }
+.bar { height:10px; background:var(--accent); border-radius:2px; }

@@ -1,0 +1,31 @@
+{
+ "kind": "EventList",
+ "items": [
+  {
+   "involvedObject": {
+    "kind": "Node",
+    "name": "node-pool-spot-2"
+   },
+   "reason": "Preempting",
+   "type": "Warning",
+   "message": "Spot instance node-pool-spot-2 is being reclaimed by the provider",
+   "lastTimestamp": "2026-12-23T04:27:01.000Z",
+   "source": {
+    "host": "node-pool-spot-2"
+   },
+   "count": 1
+  },
+  {
+   "involvedObject": {
+    "kind": "Pod",
+    "name": "nightly-aggregates-exec-2",
+    "namespace": "etl"
+   },
+   "reason": "Killing",
+   "type": "Normal",
+   "message": "Stopping container spark-kubernetes-executor",
+   "lastTimestamp": "2026-12-23T04:27:01.500Z",
+   "count": 1
+  }
+ ]
+}

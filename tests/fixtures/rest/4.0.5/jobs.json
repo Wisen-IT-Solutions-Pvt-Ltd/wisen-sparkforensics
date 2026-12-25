@@ -1,0 +1,55 @@
+[
+  {
+    "jobId": 1,
+    "name": "collect at /work/tests/fixtures/generate_real.py:57",
+    "submissionTime": "2026-12-24T18:26:49.741GMT",
+    "completionTime": "2026-12-24T18:26:58.603GMT",
+    "stageIds": [
+      1,
+      2
+    ],
+    "jobTags": [
+      "spark-session-9f449b9a-7cf3-446d-8926-b596c7163c65",
+      "spark-session-9f449b9a-7cf3-446d-8926-b596c7163c65-execution-root-id-0"
+    ],
+    "status": "FAILED",
+    "numTasks": 6,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 3,
+    "numSkippedTasks": 2,
+    "numFailedTasks": 4,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 3,
+    "numActiveStages": 0,
+    "numCompletedStages": 0,
+    "numSkippedStages": 1,
+    "numFailedStages": 1,
+    "killedTasksSummary": {}
+  },
+  {
+    "jobId": 0,
+    "name": "collect at /work/tests/fixtures/generate_real.py:57",
+    "submissionTime": "2026-12-24T18:26:46.647GMT",
+    "completionTime": "2026-12-24T18:26:49.607GMT",
+    "stageIds": [
+      0
+    ],
+    "jobTags": [
+      "spark-session-9f449b9a-7cf3-446d-8926-b596c7163c65",
+      "spark-session-9f449b9a-7cf3-446d-8926-b596c7163c65-execution-root-id-0"
+    ],
+    "status": "SUCCEEDED",
+    "numTasks": 2,
+    "numActiveTasks": 0,
+    "numCompletedTasks": 2,
+    "numSkippedTasks": 0,
+    "numFailedTasks": 0,
+    "numKilledTasks": 0,
+    "numCompletedIndices": 2,
+    "numActiveStages": 0,
+    "numCompletedStages": 1,
+    "numSkippedStages": 0,
+    "numFailedStages": 0,
+    "killedTasksSummary": {}
+  }
+]

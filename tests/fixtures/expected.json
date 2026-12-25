@@ -1,0 +1,16 @@
+{
+ "corrupt-parquet": {"files": {"eventlog": ["eventlogs/4.0.5/corrupt-parquet.jsonl.gz"]}, "top": ["corrupt-input-file"], "absent": ["schema-mismatch", "malformed-records"]},
+ "divide-by-zero": {"files": {"eventlog": ["eventlogs/4.0.5/divide-by-zero.jsonl.gz"]}, "top": ["divide-by-zero"], "present": ["ansi-mode-errors"]},
+ "healthy-baseline": {"files": {"eventlog": ["eventlogs/4.0.5/healthy-baseline.jsonl.gz"]}, "status": ["no-incident"]},
+ "healthy-drift": {"files": {"eventlog": ["eventlogs/4.0.5/healthy-drift.jsonl.gz"]}, "status": ["no-incident"]},
+ "malformed-json": {"files": {"eventlog": ["eventlogs/4.0.5/malformed-json.jsonl.gz"]}, "top": ["malformed-records"], "absent": ["corrupt-input-file"]},
+ "max-result-size": {"files": {"eventlog": ["eventlogs/4.0.5/max-result-size.jsonl.gz"]}, "top": ["driver-result-size"]},
+ "module-missing": {"files": {"eventlog": ["eventlogs/4.0.5/module-missing.jsonl.gz"]}, "top": ["missing-python-module"]},
+ "schema-mismatch": {"files": {"eventlog": ["eventlogs/4.0.5/schema-mismatch.jsonl.gz"]}, "top": ["schema-mismatch"], "absent": ["corrupt-input-file"]},
+ "skew-small": {"files": {"eventlog": ["eventlogs/4.0.5/skew.jsonl.gz"]}, "status": ["no-incident"], "absent": ["data-skew"]},
+ "streaming-failure": {"files": {"eventlog": ["eventlogs/4.0.5/streaming-failure.jsonl.gz"]}, "top": ["user-code-exception", "sink-failure"], "present": ["sink-failure"]},
+ "streaming-stopped": {"files": {"eventlog": ["eventlogs/4.0.5/streaming-state.jsonl.gz"]}, "present": ["application-cancelled"]},
+ "transient-retry": {"files": {"eventlog": ["eventlogs/4.0.5/transient-retry.jsonl.gz"]}, "top": ["udf-exception"], "absent": ["job-failure"]},
+ "udf-failure": {"files": {"eventlog": ["eventlogs/4.0.5/udf-failure.jsonl.gz"]}, "top": ["udf-exception"], "absent": ["host-level-failure"]},
+ "worker-crash": {"files": {"eventlog": ["eventlogs/4.0.5/worker-crash.jsonl.gz"]}, "top": ["python-worker-crash"]}
+}

@@ -1,0 +1,1 @@
+"""Local investigation dashboard (FastAPI)."""

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>{{ r.meta.title }}</title>
+<style>
+  :root { --fg:#1d2330; --muted:#5d6575; --line:#dde1e8; --bg:#ffffff; --panel:#f6f7f9; --accent:#2f5bd3; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e8ec; --muted:#9aa2b1; --line:#323846; --bg:#151922; --panel:#1d2230; --accent:#8fb0ff; } }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); margin: 0; }
+  header { padding: 20px 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { font-size: 14px; margin: 16px 0 4px; }
+  main { padding: 0 32px 48px; max-width: 1200px; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; border: 1px solid var(--line); }
+  .sev-critical { color: #fff; background: #b3261e; border-color: #b3261e; } .sev-high { color: #fff; background: #d9480f; border-color:#d9480f; }
+  .sev-medium { background: #e8a400; color: #1d2330; border-color:#e8a400; } .sev-low { background: #2f7bbf; color:#fff; border-color:#2f7bbf; }
+  .sev-info { background: var(--panel); }
+  .st-confirmed, .st-probable { border-color: #2e7d32; color: #2e7d32; } .st-possible { border-color: #b26a00; color: #b26a00; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 13px; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+  .muted { color: var(--muted); } code { font-size: 12px; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 10px; font-size: 12px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  details summary { cursor: pointer; color: var(--accent); }
+  .caveat { font-style: italic; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ r.meta.title }}</h1>
+  <div class="meta">Incident <code>{{ r.meta.incident_id }}</code> &middot; investigation <code>{{ r.meta.investigation_id }}</code>
+    &middot; status <span class="pill">{{ r.meta.status }}</span>
+    &middot; severity <span class="pill sev-{{ r.classification.severity }}">{{ r.classification.severity }}</span>
+    &middot; signature <code>{{ r.meta.signature }}</code> &middot; generated {{ r.meta.created }} by wisen-sparkforensics {{ r.meta.tool_version }}
+    {% if r.meta.redacted %}&middot; redacted{% endif %}</div>
+  <nav>{% for key, title in sections %}<a href="#{{ key }}">{{ title }}</a>{% endfor %}</nav>
+</header>
+<main>
+<h2 id="executive-summary">Executive summary</h2>
+<p>{{ r['executive-summary'] }}</p>
+
+<h2 id="incident">Incident description</h2>
+<table><tr><th>Application</th><td>{{ r.incident.application }} ({{ r.incident.application_id }})</td></tr>
+<tr><th>Spark</th><td>{{ r.incident.spark_version }}</td></tr>
+<tr><th>Impact</th><td>{{ r.incident.impact.summary }}</td></tr></table>
+
+<h2 id="scope">Investigation scope</h2>
+<p>Scope <b>{{ r.scope.scope }}</b>{% if r.scope.target %} ({{ r.scope.target }}){% endif %}, mode <b>{{ r.scope.mode }}</b>.</p>
+
+<h2 id="environment">Application environment</h2>
+<table>{% for k, v in r.environment.items() %}{% if v %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endif %}{% endfor %}</table>
+
+<h2 id="classification">Incident classification</h2>
+<p><b>{{ r.classification.primary_label }}</b> <span class="muted">({{ r.classification.path | join(' / ') }})</span>
+{% if r.classification.secondary %} &middot; also: {{ r.classification.secondary | join(', ') }}{% endif %}
+&middot; confidence {{ '%.0f' % (r.classification.confidence * 100) }}%</p>
+<ul>{% for e in r.classification.explanation %}<li class="muted">{{ e }}</li>{% endfor %}</ul>
+
+<h2 id="timeline">Execution timeline</h2>
+{% if svg.items %}
+<svg width="{{ svg.width }}" height="{{ svg.height }}" role="img" aria-label="Execution timeline">
+  {% for t in svg.ticks %}<line x1="{{ t.x }}" y1="18" x2="{{ t.x }}" y2="{{ svg.height }}" stroke="#8884" /><text x="{{ t.x }}" y="12">{{ t.label }}</text>{% endfor %}
+  {% for l in svg.lanes %}<text x="4" y="{{ l.y + 12 }}">{{ l.name[:24] }}</text>{% endfor %}
+  {% for i in svg['items'] %}<rect x="{{ i.x }}" y="{{ i.y + 3 }}" width="{{ i.w }}" height="12" fill="{{ i.color }}" opacity="0.85"{% if i.dashed %} stroke="#000" stroke-dasharray="2,2"{% endif %}><title>{{ i.title }}</title></rect>{% endfor %}
+</svg>
+{% endif %}
+{% for n in r.timeline_notes %}<p class="muted">{{ n }}</p>{% endfor %}
+<details><summary>{{ r.timeline | length }} significant events</summary>
+<table><tr><th>Time (UTC)</th><th>q</th><th>Lane</th><th>Event</th></tr>
+{% for e in r.timeline %}<tr><td>{{ e.time or '-' }}</td><td>{{ e.quality }}</td><td>{{ e.lane }}</td><td><span class="pill sev-{{ e.severity }}">{{ e.severity }}</span> {{ e.label }}</td></tr>{% endfor %}
+</table></details>
+{% if r.critical_path %}<h3>Critical path</h3><p>{% for s in r.critical_path %}{{ s.node }} ({{ '%.1f' % ((s.duration_ms or 0)/1000) }} s){% if not loop.last %} &rarr; {% endif %}{% endfor %}</p>{% endif %}
+
+<h2 id="components">Affected components</h2>
+<p>{{ r.components | join(', ') or 'none recorded' }}</p>
+
+<h2 id="symptoms">Observed symptoms</h2>
+{% for s in r.symptoms %}<div class="card"><b>{{ s.title }}</b> <span class="muted">{% if s.explained_by %}explained by {{ s.explained_by | join(', ') }}{% endif %}</span><br>{{ s.description }}</div>{% else %}<p>None.</p>{% endfor %}
+
+<h2 id="hypotheses">Root cause hypotheses</h2>
+{% for h in r.hypotheses %}
+<div class="card">
+  <h3>{{ h.rank }}. {{ h.title }} <span class="pill st-{{ h.status }}">{{ h.status }}</span> <span class="pill">{{ '%.0f' % (h.confidence*100) }}%</span>{% if h.initiating %} <span class="pill">initiating</span>{% endif %}</h3>
+  <p>{{ h.description }}</p>
+  <p class="muted">category {{ h.category }} &middot; evidence sources: {{ h.sources | join(', ') }}{% if h.alternatives %} &middot; alternatives: {{ h.alternatives | join(', ') }}{% endif %}</p>
+  <details><summary>How the confidence was computed</summary><ul>{% for x in h.confidence_explanation %}<li>{{ x }}</li>{% endfor %}</ul></details>
+  {% if h.verification %}<p><b>Verify:</b> {{ h.verification }}</p>{% endif %}
+</div>
+{% else %}<p><b>Inconclusive.</b> No hypothesis reached the 'possible' threshold; see the limitations and the collected evidence.</p>{% endfor %}
+
+<h2 id="supporting">Supporting evidence</h2>
+<table><tr><th>Id</th><th>Origin</th><th>Source</th><th>Time</th><th>Summary</th></tr>
+{% for e in r.supporting %}<tr><td><code>{{ e.id }}</code></td><td>{{ e.origin }}</td><td>{{ e.source }}</td><td>{{ e.time }}</td><td>{{ e.summary }}</td></tr>{% else %}<tr><td colspan="5">None.</td></tr>{% endfor %}
+</table>
+
+<h2 id="contradictory">Contradictory evidence</h2>
+<table><tr><th>Id</th><th>Source</th><th>Summary</th></tr>
+{% for e in r.contradictory %}<tr><td><code>{{ e.id }}</code></td><td>{{ e.source }}</td><td>{{ e.summary }}</td></tr>{% else %}<tr><td colspan="3">None recorded.</td></tr>{% endfor %}
+</table>
+
+<h2 id="contributing">Contributing factors</h2>
+{% for c in r.contributing %}<div class="card"><b>{{ c.title }}</b> <span class="pill">{{ c.status }}</span> {{ '%.0f' % (c.confidence*100) }}%<br>{{ c.description }}</div>{% else %}<p>None.</p>{% endfor %}
+
+<h2 id="history">Historical comparisons</h2>
+{% for c in r.history %}{% if c.changes is defined %}<table><tr><th>Relevance</th><th>Area</th><th>Change</th></tr>{% for x in c.changes[:30] %}<tr><td>{{ '%.2f' % x.relevance }}</td><td>{{ x.area }}</td><td>{{ x.description }}</td></tr>{% endfor %}</table>{% for w in c.warnings %}<p class="muted">{{ w }}</p>{% endfor %}{% else %}<pre>{{ c }}</pre>{% endif %}{% else %}<p>No baseline or history provided.</p>{% endfor %}
+
+<h2 id="remediation">Recommended remediation</h2>
+{% for x in r.remediation %}<div class="card"><h3>{{ x.id }}: {{ x.title }}</h3><p>{{ x.proposal }}</p>
+<p class="muted">kind {{ x.kind }} &middot; risk {{ x.risk }} &middot; complexity {{ x.complexity }} &middot; permissions: {{ x.required_permissions }}</p>
+<p><b>Expected effect:</b> {{ x.expected_effect }}<br><b>Rollback:</b> {{ x.rollback }}</p><p class="caveat">{{ x.caveat }}</p></div>{% else %}<p>None.</p>{% endfor %}
+
+<h2 id="verification">Verification procedures</h2>
+<ul>{% for v in r.verification %}<li><b>{{ v.hypothesis }}:</b> {{ v.procedure }}</li>{% else %}<li>None.</li>{% endfor %}</ul>
+
+<h2 id="prevention">Prevention recommendations</h2>
+<ul>{% for p in r.prevention %}<li>{{ p }}</li>{% endfor %}</ul>
+
+<h2 id="coverage">Evidence coverage</h2>
+<table><tr><th>Source</th><th>Status</th><th>Detail</th></tr>{% for c in r.coverage %}<tr><td>{{ c.source }}</td><td>{{ c.status }}</td><td>{{ c.detail }}</td></tr>{% endfor %}</table>
+
+<h2 id="limitations">Investigation limitations</h2>
+<ul>{% for l in r.limitations %}<li><b>{{ l.code }}</b>: {{ l.message }}{% if l.impact %} <span class="muted">({{ l.impact }})</span>{% endif %}</li>{% else %}<li>None recorded.</li>{% endfor %}</ul>
+
+<h2 id="provenance">Evidence provenance</h2>
+<p>{{ r.provenance.evidence_records }} evidence records ({{ r.provenance.original }} original, {{ r.provenance.derived }} derived). By source:
+{% for k, v in r.provenance.by_source.items() %}{{ k }} {{ v }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<p class="muted">{{ r.provenance.note }}</p>
+
+<h2 id="appendix">Technical appendix</h2>
+<p>Rules: {{ r.appendix.rules.fired }} fired, {{ r.appendix.rules.passed }} passed, {{ r.appendix.rules.skipped }} not evaluated, {{ r.appendix.rules.errors | length }} errors.</p>
+<details><summary>All findings ({{ r.appendix.findings | length }})</summary>
+<table><tr><th>Rule</th><th>Role</th><th>Severity</th><th>Confidence</th><th>Summary</th></tr>
+{% for f in r.appendix.findings %}<tr><td>{{ f.rule }}</td><td>{{ f.role }}</td><td>{{ f.severity }}</td><td>{{ '%.2f' % f.confidence }}</td><td>{{ f.summary }}</td></tr>{% endfor %}</table></details>
+{% if r.appendix.signature_matches %}<h3>Known failure signatures</h3><ul>{% for s in r.appendix.signature_matches %}<li>{{ s.id }} {{ s.title }} ({{ '%.0f' % (s.score*100) }}%): {{ s.resolution }}</li>{% endfor %}</ul>{% endif %}
+{% if r.appendix.ai_notes %}<h3>AI assistant notes (not evidence)</h3>{% for n in r.appendix.ai_notes %}<div class="card"><p class="caveat">{{ n.disclaimer }} ({{ n.provider }} {{ n.model }}, {{ n.task }})</p><pre>{{ n.content }}</pre></div>{% endfor %}{% endif %}
+</main>
+</body>
+</html>

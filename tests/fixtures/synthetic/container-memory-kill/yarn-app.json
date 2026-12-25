@@ -1,0 +1,10 @@
+{
+ "app": {
+  "id": "application_1798000000000_6453",
+  "state": "FINISHED",
+  "finalStatus": "SUCCEEDED",
+  "queue": "etl",
+  "finishedTime": 1798000141000,
+  "diagnostics": "Container container_1_0002 exited with exit code: -104. Container killed by YARN for exceeding physical memory limits. 9.4 GB of 9 GB physical memory used. Consider boosting spark.executor.memoryOverhead."
+ }
+}

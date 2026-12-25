@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wisen-sparkforensics</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">wisen-sparkforensics</div>
+  <select id="incident" aria-label="Incident"></select>
+  <nav id="tabs">
+    <button data-view="overview" class="active">Overview</button>
+    <button data-view="timeline">Timeline</button>
+    <button data-view="rootcause">Root causes</button>
+    <button data-view="executors">Executors</button>
+    <button data-view="memory">Memory</button>
+    <button data-view="graph">Dependencies</button>
+    <button data-view="comparison">Comparison</button>
+    <button data-view="evidence">Evidence</button>
+    <button data-view="kb">Knowledge base</button>
+  </nav>
+</header>
+<main id="view"><p class="muted">Loading...</p></main>
+<dialog id="tokenDialog"><form method="dialog"><p>This dashboard requires an access token.</p>
+<input id="tokenInput" type="password" autocomplete="off" aria-label="Token"><button>Use token</button></form></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

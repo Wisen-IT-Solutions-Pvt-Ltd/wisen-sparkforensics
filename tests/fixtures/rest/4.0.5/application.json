@@ -1,0 +1,18 @@
+{
+  "id": "local-1798136801440",
+  "name": "udf-failure",
+  "attempts": [
+    {
+      "startTime": "2026-12-24T18:26:40.368GMT",
+      "endTime": "1969-12-31T23:59:59.999GMT",
+      "lastUpdated": "2026-12-24T18:26:40.368GMT",
+      "duration": 19898,
+      "sparkuser": "sparkuser",
+      "completed": false,
+      "appSparkVersion": "4.0.5",
+      "startTimeEpoch": 1798136800368,
+      "endTimeEpoch": -1,
+      "lastUpdatedEpoch": 1798136800368
+    }
+  ]
+}

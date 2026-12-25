@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/jobs/close.py", line 120, in main
+    pdf = df.toPandas()
+py4j.protocol.Py4JNetworkError: Answer from Java side is empty

@@ -1,0 +1,4 @@
+26/12/23 04:26:52 ERROR Utils: Uncaught exception in thread task-result-getter-0
+java.lang.OutOfMemoryError: Java heap space
+	at java.util.Arrays.copyOf(Arrays.java:3236)
+	at org.apache.spark.scheduler.TaskResultGetter$$anon$3.run(TaskResultGetter.scala:97)

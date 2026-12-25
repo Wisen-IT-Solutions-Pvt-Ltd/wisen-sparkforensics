@@ -1,0 +1,261 @@
+[
+  {
+    "id": 0,
+    "status": "FAILED",
+    "description": "collect at /work/tests/fixtures/generate_real.py:57",
+    "planDescription": "== Physical Plan ==\nAdaptiveSparkPlan (16)\n+- == Current Plan ==\n   HashAggregate (9)\n   +- ShuffleQueryStage (8)\n      +- Exchange (7)\n         +- * HashAggregate (6)\n            +- * Project (5)\n               +- BatchEvalPython (4)\n                  +- ShuffleQueryStage (3), Statistics(sizeInBytes=4.7 KiB, rowCount=201)\n                     +- Exchange (2)\n                        +- * Scan ExistingRDD (1)\n+- == Initial Plan ==\n   HashAggregate (15)\n   +- Exchange (14)\n      +- HashAggregate (13)\n         +- Project (12)\n            +- BatchEvalPython (11)\n               +- Exchange (10)\n                  +- Scan ExistingRDD (1)\n\n\n(1) Scan ExistingRDD [codegen id : 1]\nOutput [1]: [v#0]\nArguments: [v#0], MapPartitionsRDD[4] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)\n\n(2) Exchange\nInput [1]: [v#0]\nArguments: RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=36]\n\n(3) ShuffleQueryStage\nOutput [1]: [v#0]\nArguments: 0\n\n(4) BatchEvalPython\nInput [1]: [v#0]\nArguments: [parse(v#0)#1], [pythonUDF0#6]\n\n(5) Project [codegen id : 2]\nOutput [1]: [pythonUDF0#6 AS n#2]\nInput [2]: [v#0, pythonUDF0#6]\n\n(6) HashAggregate [codegen id : 2]\nInput [1]: [n#2]\nKeys: []\nFunctions [1]: [partial_sum(n#2)]\nAggregate Attributes [1]: [sum#7L]\nResults [1]: [sum#8L]\n\n(7) Exchange\nInput [1]: [sum#8L]\nArguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=70]\n\n(8) ShuffleQueryStage\nOutput [1]: [sum#8L]\nArguments: 1\n\n(9) HashAggregate\nInput [1]: [sum#8L]\nKeys: []\nFunctions [1]: [sum(n#2)]\nAggregate Attributes [1]: [sum(n#2)#4L]\nResults [1]: [sum(n#2)#4L AS sum(n)#5L]\n\n(10) Exchange\nInput [1]: [v#0]\nArguments: RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=17]\n\n(11) BatchEvalPython\nInput [1]: [v#0]\nArguments: [parse(v#0)#1], [pythonUDF0#6]\n\n(12) Project\nOutput [1]: [pythonUDF0#6 AS n#2]\nInput [2]: [v#0, pythonUDF0#6]\n\n(13) HashAggregate\nInput [1]: [n#2]\nKeys: []\nFunctions [1]: [partial_sum(n#2)]\nAggregate Attributes [1]: [sum#7L]\nResults [1]: [sum#8L]\n\n(14) Exchange\nInput [1]: [sum#8L]\nArguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=23]\n\n(15) HashAggregate\nInput [1]: [sum#8L]\nKeys: []\nFunctions [1]: [sum(n#2)]\nAggregate Attributes [1]: [sum(n#2)#4L]\nResults [1]: [sum(n#2)#4L AS sum(n)#5L]\n\n(16) AdaptiveSparkPlan\nOutput [1]: [sum(n)#5L]\nArguments: isFinalPlan=false\n\n",
+    "submissionTime": "2026-12-24T18:26:45.810GMT",
+    "duration": 12796,
+    "runningJobIds": [],
+    "successJobIds": [
+      0
+    ],
+    "failedJobIds": [
+      1
+    ],
+    "nodes": [
+      {
+        "nodeId": 9,
+        "nodeName": "Scan ExistingRDD",
+        "wholeStageCodegenId": 1,
+        "metrics": [
+          {
+            "name": "number of output rows",
+            "value": "201"
+          }
+        ]
+      },
+      {
+        "nodeId": 8,
+        "nodeName": "WholeStageCodegen (1)",
+        "metrics": [
+          {
+            "name": "duration",
+            "value": "total (min, med, max (stageId: taskId))\n1.3 s (0 ms, 183 ms, 1.1 s (stage 0.0: task 0))"
+          }
+        ]
+      },
+      {
+        "nodeId": 7,
+        "nodeName": "Exchange",
+        "metrics": [
+          {
+            "name": "shuffle records written",
+            "value": "201"
+          },
+          {
+            "name": "remote merged reqs duration",
+            "value": "0 ms"
+          },
+          {
+            "name": "remote merged blocks fetched",
+            "value": "0"
+          },
+          {
+            "name": "records read",
+            "value": "151"
+          },
+          {
+            "name": "local bytes read",
+            "value": "total (min, med, max (stageId: taskId))\n1830.0 B (438.0 B, 465.0 B, 477.0 B (stage 2.0: task 3))"
+          },
+          {
+            "name": "merged fetch fallback count",
+            "value": "0"
+          },
+          {
+            "name": "local blocks read",
+            "value": "8"
+          },
+          {
+            "name": "remote merged chunks fetched",
+            "value": "0"
+          },
+          {
+            "name": "remote blocks read",
+            "value": "0"
+          },
+          {
+            "name": "data size",
+            "value": "total (min, med, max (stageId: taskId))\n4.7 KiB (0.0 B, 2.3 KiB, 2.4 KiB (stage 0.0: task 1))"
+          },
+          {
+            "name": "local merged bytes read",
+            "value": "0.0 B"
+          },
+          {
+            "name": "local merged chunks fetched",
+            "value": "0"
+          },
+          {
+            "name": "shuffle write time",
+            "value": "total (min, med, max (stageId: taskId))\n33 ms (0 ms, 11 ms, 21 ms (stage 0.0: task 0))"
+          },
+          {
+            "name": "remote merged bytes read",
+            "value": "0.0 B"
+          },
+          {
+            "name": "local merged blocks fetched",
+            "value": "0"
+          },
+          {
+            "name": "corrupt merged block chunks",
+            "value": "0"
+          },
+          {
+            "name": "fetch wait time",
+            "value": "total (min, med, max (stageId: taskId))\n0 ms (0 ms, 0 ms, 0 ms (stage 2.0: task 3))"
+          },
+          {
+            "name": "remote bytes read",
+            "value": "0.0 B"
+          },
+          {
+            "name": "number of partitions",
+            "value": "4"
+          },
+          {
+            "name": "remote reqs duration",
+            "value": "0 ms"
+          },
+          {
+            "name": "remote bytes read to disk",
+            "value": "0.0 B"
+          },
+          {
+            "name": "shuffle bytes written",
+            "value": "total (min, med, max (stageId: taskId))\n1830.0 B (0.0 B, 798.0 B, 1032.0 B (stage 0.0: task 0))"
+          }
+        ]
+      },
+      {
+        "nodeId": 6,
+        "nodeName": "BatchEvalPython",
+        "metrics": [
+          {
+            "name": "time to run Python workers",
+            "value": "total (min, med, max (stageId: taskId))\n5.1 s (0 ms, 1.4 s, 2.5 s (stage 2.0: task 2))"
+          },
+          {
+            "name": "data returned from Python workers",
+            "value": "total (min, med, max (stageId: taskId))\n350.0 B (0.0 B, 116.0 B, 118.0 B (stage 2.0: task 3))"
+          },
+          {
+            "name": "time to start Python workers",
+            "value": "total (min, med, max (stageId: taskId))\n4.6 s (0 ms, 1.2 s, 2.3 s (stage 2.0: task 2))"
+          },
+          {
+            "name": "time to initialize Python workers",
+            "value": "total (min, med, max (stageId: taskId))\n544 ms (0 ms, 183 ms, 194 ms (stage 2.0: task 3))"
+          },
+          {
+            "name": "data sent to Python workers",
+            "value": "total (min, med, max (stageId: taskId))\n1314.0 B (0.0 B, 437.0 B, 442.0 B (stage 2.0: task 3))"
+          },
+          {
+            "name": "number of output rows",
+            "value": "151"
+          }
+        ]
+      },
+      {
+        "nodeId": 5,
+        "nodeName": "Project",
+        "wholeStageCodegenId": 2,
+        "metrics": []
+      },
+      {
+        "nodeId": 4,
+        "nodeName": "HashAggregate",
+        "wholeStageCodegenId": 2,
+        "metrics": [
+          {
+            "name": "time in aggregation build",
+            "value": "total (min, med, max (stageId: taskId))\n3.4 s (0 ms, 1.1 s, 1.1 s (stage 2.0: task 2))"
+          },
+          {
+            "name": "number of output rows",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "nodeId": 3,
+        "nodeName": "WholeStageCodegen (2)",
+        "metrics": [
+          {
+            "name": "duration",
+            "value": "total (min, med, max (stageId: taskId))\n3.4 s (0 ms, 1.1 s, 1.1 s (stage 2.0: task 2))"
+          }
+        ]
+      },
+      {
+        "nodeId": 2,
+        "nodeName": "Exchange",
+        "metrics": [
+          {
+            "name": "shuffle records written",
+            "value": "3"
+          },
+          {
+            "name": "data size",
+            "value": "total (min, med, max (stageId: taskId))\n48.0 B (0.0 B, 16.0 B, 16.0 B (stage 2.0: task 3))"
+          },
+          {
+            "name": "shuffle write time",
+            "value": "total (min, med, max (stageId: taskId))\n11 ms (0 ms, 3 ms, 4 ms (stage 2.0: task 2))"
+          },
+          {
+            "name": "number of partitions",
+            "value": "1"
+          },
+          {
+            "name": "shuffle bytes written",
+            "value": "total (min, med, max (stageId: taskId))\n177.0 B (0.0 B, 59.0 B, 59.0 B (stage 2.0: task 3))"
+          }
+        ]
+      },
+      {
+        "nodeId": 1,
+        "nodeName": "HashAggregate",
+        "metrics": []
+      },
+      {
+        "nodeId": 0,
+        "nodeName": "AdaptiveSparkPlan",
+        "metrics": []
+      }
+    ],
+    "edges": [
+      {
+        "fromId": 1,
+        "toId": 0
+      },
+      {
+        "fromId": 2,
+        "toId": 1
+      },
+      {
+        "fromId": 4,
+        "toId": 2
+      },
+      {
+        "fromId": 5,
+        "toId": 4
+      },
+      {
+        "fromId": 6,
+        "toId": 5
+      },
+      {
+        "fromId": 7,
+        "toId": 6
+      },
+      {
+        "fromId": 9,
+        "toId": 7
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+26/12/23 04:29:12 WARN HeartbeatReceiver: Removing executor 3 with no recent heartbeats: 128733 ms exceeds timeout 120000 ms
+26/12/23 04:29:12 ERROR TaskSchedulerImpl: Lost executor 3 on worker-3: Executor heartbeat timed out after 128733 ms

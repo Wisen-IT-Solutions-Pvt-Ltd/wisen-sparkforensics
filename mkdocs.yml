@@ -1,0 +1,107 @@
+site_name: wisen-sparkforensics
+site_description: Evidence-based forensic investigation and root cause analysis for Apache PySpark failures.
+site_url: https://wisen-it-solutions-pvt-ltd.github.io/wisen-sparkforensics/
+repo_url: https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-sparkforensics
+repo_name: wisen-sparkforensics
+edit_uri: edit/main/docs/
+copyright: Copyright 2026 Wisen IT Solutions, Chennai. Apache License 2.0.
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-sparkforensics
+    - icon: fontawesome/solid/graduation-cap
+      link: https://pythontrainingcourses.com/data-engineering/pyspark-training/
+      name: PySpark Course
+    - icon: fontawesome/solid/database
+      link: https://pythontrainingcourses.com/data-engineering-training/
+      name: Data Engineering Course
+    - icon: fontawesome/solid/house
+      link: https://pythontrainingcourses.com
+      name: Homepage
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - Quick start: quickstart.md
+      - Concepts: concepts.md
+      - Operating modes: modes.md
+      - Examples: examples.md
+  - Guides:
+      - Event logs and the REST API: guides/eventlogs.md
+      - Exceptions and stack traces: guides/exceptions.md
+      - Executors, memory and GC: guides/executors-memory-gc.md
+      - Stages, tasks, shuffle, skew and SQL: guides/stages-shuffle-skew-sql.md
+      - Structured Streaming: guides/streaming.md
+      - Logs, platforms, correlation and the timeline: guides/multi-source.md
+      - History, comparison, anomalies and signatures: guides/history.md
+      - Knowledge base: guides/knowledge-base.md
+      - Evidence, bundles and reports: guides/evidence-reports.md
+      - Rules, policies and plugins: guides/rules-policies-plugins.md
+      - Tracing and deep investigations: guides/tracing-deep.md
+      - Alerts and observability: guides/alerts-observability.md
+      - Dashboard: guides/dashboard.md
+      - AI assistant: guides/ai-assistant.md
+      - wisen-sparkoptimizer: guides/sparkoptimizer.md
+  - Reference:
+      - Python API: reference/api.md
+      - Command line: reference/cli.md
+      - Rule catalog: reference/rules.md
+      - Failure kinds and log signals: reference/failure-kinds.md
+      - Settings: reference/settings.md
+  - Project:
+      - Architecture and decisions: architecture.md
+      - Security and privacy: security.md
+      - Compatibility: compatibility.md
+      - Diagnostic accuracy: accuracy.md
+      - Performance: performance.md
+      - Case studies: case-studies.md
+      - Limitations: limitations.md
+      - Troubleshooting: troubleshooting.md
+      - FAQ: faq.md
+      - Changelog: changelog.md

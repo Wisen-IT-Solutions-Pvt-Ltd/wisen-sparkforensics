@@ -1,0 +1,145 @@
+{
+ "container-memory-kill": {
+  "absent": [
+   "data-skew",
+   "executor-heap-oom",
+   "shuffle-fetch-failure"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ],
+   "platform": [
+    "yarn-app.json"
+   ]
+  },
+  "present": [
+   "fetch-failure-after-loss"
+  ],
+  "top": [
+   "container-memory-limit"
+  ]
+ },
+ "decommission": {
+  "absent": [
+   "executor-loss",
+   "executor-killed-sigkill"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ]
+  },
+  "status": [
+   "no-incident"
+  ]
+ },
+ "driver-death": {
+  "absent": [
+   "executor-heap-oom"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ],
+   "logs": [
+    "driver.log"
+   ],
+   "stack_traces": [
+    "stacktrace-0.txt"
+   ]
+  },
+  "present": [
+   "app-incomplete"
+  ],
+  "top": [
+   "driver-oom"
+  ]
+ },
+ "heartbeat-gc": {
+  "absent": [
+   "executor-preemption",
+   "data-skew"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ],
+   "gc": [
+    "executor-3-gc.log"
+   ],
+   "logs": [
+    "driver.log"
+   ]
+  },
+  "present": [
+   "gc-pressure"
+  ],
+  "top": [
+   "executor-heartbeat-timeout",
+   "gc-pressure",
+   "executor-gc-overhead"
+  ]
+ },
+ "preemption": {
+  "absent": [
+   "executor-heap-oom",
+   "container-memory-limit"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ],
+   "platform": [
+    "k8s-events.json"
+   ]
+  },
+  "top": [
+   "executor-preemption"
+  ]
+ },
+ "retry-storm-dependency": {
+  "absent": [
+   "host-level-failure",
+   "data-skew"
+  ],
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ]
+  },
+  "present": [
+   "jar-conflict"
+  ],
+  "top": [
+   "binary-incompatibility"
+  ]
+ },
+ "streaming-lag": {
+  "files": {
+   "progress": [
+    "progress.jsonl"
+   ]
+  },
+  "present": [
+   "streaming-lag",
+   "state-growth",
+   "watermark-stagnation"
+  ],
+  "top": [
+   "streaming-lag",
+   "state-growth",
+   "watermark-stagnation"
+  ]
+ },
+ "unknown-failure": {
+  "files": {
+   "eventlog": [
+    "eventlog.jsonl"
+   ]
+  },
+  "status": [
+   "inconclusive"
+  ]
+ }
+}
