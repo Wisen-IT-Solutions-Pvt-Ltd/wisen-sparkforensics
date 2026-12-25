@@ -58,7 +58,7 @@ jobs:
       - run: pip install -e ".[test,dashboard,ml,eventlogs,observability,ai]"
       - name: Unit, security and property tests
         run: pytest tests/unit tests/security tests/property --cov=wisen_sparkforensics --cov-report=xml --cov-report=term
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         with:
           name: coverage
@@ -134,7 +134,7 @@ jobs:
       - run: pip install -e ".[test]"
       - run: pytest -m performance tests/performance
       - run: python benchmarks/bench_overhead.py --out overhead-ci.json --repeat 3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: overhead
           path: overhead-ci.json
@@ -173,7 +173,7 @@ jobs:
           /tmp/wheel-env/bin/sparkforensics version
           /tmp/wheel-env/bin/sparkforensics doctor
           /tmp/wheel-env/bin/python -c "import wisen_sparkforensics as w; from wisen_sparkforensics.rules import default_registry; print(w.__version__, len(default_registry()))"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
